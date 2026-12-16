@@ -18,8 +18,8 @@ try {
     if (!bootstrapPassword) throw new Error("The admin account already exists.");
     console.log("Admin account already exists. Bootstrap skipped.");
   } else {
-    if (bootstrapPassword && (bootstrapPassword.length < 16 || bootstrapPassword.length > 128)) {
-      throw new Error("ADMIN_BOOTSTRAP_PASSWORD must have between 16 and 128 characters.");
+    if (bootstrapPassword && (bootstrapPassword.length < 8 || bootstrapPassword.length > 128)) {
+      throw new Error("ADMIN_BOOTSTRAP_PASSWORD must have between 8 and 128 characters.");
     }
 
     const password = bootstrapPassword || randomBytes(24).toString("base64url");

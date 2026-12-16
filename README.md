@@ -105,7 +105,7 @@ The external stack leaves Drizzle Studio off by default. Enable the `studio` Com
 
 ### Provision the admin from Dockhand
 
-Paste `compose.external.yaml` into the Dockhand stack editor and fill in the stack environment variables from `compose.external.env.example`. Set `ADMIN_EMAIL` and add `ADMIN_BOOTSTRAP_PASSWORD` as a **Secret** with a password between 16 and 128 characters. Deploy with image pulling enabled. After the schema migration, the migration container creates the admin without printing the password. An existing admin keeps their password on redeploy.
+Paste `compose.external.yaml` into the Dockhand stack editor and fill in the stack environment variables from `compose.external.env.example`. Set `ADMIN_EMAIL` and add `ADMIN_BOOTSTRAP_PASSWORD` as a **Secret** with a password between 8 and 128 characters. Deploy with image pulling enabled. After the schema migration, the migration container creates the admin without printing the password. An existing admin keeps their password on redeploy.
 
 Sign in at `/login` with the email and password you entered. After the first successful login, remove `ADMIN_BOOTSTRAP_PASSWORD` from the stack and redeploy to clear it from the migration container environment.
 
