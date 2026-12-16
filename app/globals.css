@@ -69,6 +69,31 @@ a { text-decoration: none; }
 .brand { display: inline-flex; width: fit-content; align-items: center; gap: 10px; font-size: 20px; font-weight: 660; letter-spacing: -.72px; white-space: nowrap; }
 .brand-icon { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent); background: var(--accent-soft); }
 .brand-accent { color: var(--accent); }
+.startup-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, var(--accent-soft), transparent 56%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--background);
+  animation: startup-release 0s 3s forwards;
+}
+.startup-panel { width: min(100%, 300px); border: 1px solid var(--accent-border); border-radius: 12px; background: var(--surface); }
+.startup-brand { display: flex; align-items: center; gap: 12px; padding: 20px; font-size: 25px; font-weight: 660; letter-spacing: -.72px; }
+.startup-brand .brand-icon { width: 40px; height: 40px; font: 19px var(--font-geist-mono), monospace; }
+.startup-indicator { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--border); color: var(--muted-text); font: 12px var(--font-geist-mono), monospace; }
+.startup-indicator > div { gap: 3px; }
+.startup-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--accent-border); }
+.startup-dot[data-active="true"] { background: var(--accent); }
+@keyframes startup-release { to { visibility: hidden; } }
+body:has(:focus-visible) .startup-splash { visibility: hidden; }
+@media (scripting: none) { .startup-splash { display: none; } }
 .desktop-nav { display: flex; align-self: stretch; }
 .desktop-nav-track { display: flex; gap: 28px; }
 .desktop-nav a { display: flex; align-items: center; position: relative; }
