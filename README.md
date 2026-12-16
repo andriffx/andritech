@@ -109,6 +109,8 @@ Paste `compose.external.yaml` into the Dockhand stack editor and fill in the sta
 
 Sign in at `/login` with the email and password you entered. After the first successful login, remove `ADMIN_BOOTSTRAP_PASSWORD` from the stack and redeploy to clear it from the migration container environment.
 
+To change your password after signing in, open **Dashboard → Account** and enter your current password and a new password. Saving signs out your other sessions.
+
 ## Deploy with an existing PostgreSQL instance
 
 ```sh

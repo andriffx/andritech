@@ -7,11 +7,13 @@ import { useSidebar } from "@animate-ui/react/primitives/sidebar";
 import { ArrowLeft } from "@/components/animate-ui/icons/arrow-left";
 import { FolderOpen } from "@/components/animate-ui/icons/folder-open";
 import { Globe } from "@/components/animate-ui/icons/globe";
+import { KeyRound } from "@/components/animate-ui/icons/key-round";
 import { Plus } from "@/components/animate-ui/icons/plus";
 
 const links = [
   { href: "/dashboard", label: "Projects", icon: FolderOpen, section: "/dashboard/projects/" },
   { href: "/dashboard/services", label: "Services", icon: Globe, section: "/dashboard/services/" },
+  { href: "/dashboard/account", label: "Account", icon: KeyRound, section: "/dashboard/account/" },
 ];
 
 export function DashboardAddLink({ href, label }: { href: string; label: string }) {

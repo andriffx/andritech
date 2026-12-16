@@ -40,7 +40,7 @@ function SidebarContent({ mobile = false }: { mobile?: boolean }) {
 function DashboardFrame({ children }: { children: ReactNode }) {
   const { state, open, isMobile, openMobile, setOpenMobile, toggleSidebar } = Sidebar.useSidebar();
   const pathname = usePathname();
-  const section = pathname.startsWith("/dashboard/services") ? "Services" : "Projects";
+  const section = pathname === "/dashboard/account" ? "Account" : pathname.startsWith("/dashboard/services") ? "Services" : "Projects";
 
   return (
     <Dialog.Root open={isMobile && openMobile} onOpenChange={setOpenMobile}>
