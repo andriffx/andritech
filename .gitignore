@@ -16,3 +16,4 @@
 *.pfx
 *.dump
 *.sql.gz
+/prd.md
