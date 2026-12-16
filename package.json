@@ -1,0 +1,53 @@
+{
+  "name": "andritech",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "setup:compose": "node scripts/setup-compose.mjs",
+    "setup:admin": "tsx scripts/setup-admin.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@animate-ui/react": "^2.5.1",
+    "better-auth": "^1.7.30",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
+    "geist": "^1.10.0",
+    "lucide-react": "^0.577.0",
+    "motion": "^15.0.2",
+    "next": "16.5.1",
+    "next-themes": "^0.4.6",
+    "pg": "^8.23.1",
+    "radix-ui": "^1.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "0.35.6",
+    "tailwind-merge": "^3.3.0"
+  },
+  "overrides": {
+    "esbuild": "0.28.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^24",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
