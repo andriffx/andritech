@@ -36,7 +36,7 @@ export function GitHubPanel() {
               </li>
             ))}
           </ul>
-        ) : <p className="muted">{data ? "Repository details are currently unavailable." : "Loading repositories…"}</p>}
+        ) : <p className="muted">{!data ? "Loading repositories…" : data.repositories ? "No public GitHub repositories are linked to published projects." : "Repository details are currently unavailable."}</p>}
       </div>
       <div>
         <h3>Recent public activity</h3>
