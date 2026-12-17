@@ -15,6 +15,13 @@
       "when": 1797329959561,
       "tag": "0001_service_directory",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797472768076,
+      "tag": "0002_portfolio_seed",
+      "breakpoints": true
     }
   ]
 }

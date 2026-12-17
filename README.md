@@ -27,7 +27,7 @@ The setup command creates the configured administrator through Better Auth and s
 
 The single administrator can create drafts, edit details, upload up to six images per project, and publish or unpublish projects from `/dashboard`. The first uploaded image is used as the cover. Uploaded images are normalized to WebP. Drizzle stores projects and their images in PostgreSQL alongside Better Auth's accounts and sessions. Published projects appear on the homepage, projects index, About page, and sitemap.
 
-The migration command seeds the original three projects as published, preserving edits and visibility on subsequent runs. With no database configured, the public site serves those original projects from [lib/projects.ts](lib/projects.ts).
+The migration command seeds the original three projects as published once per database. From a project's edit page, select **Delete project** to permanently remove it and its uploaded images. Deleted sample projects stay deleted after redeployment. With no database configured, the public site serves the sample projects from [lib/projects.ts](lib/projects.ts).
 
 ## Animate UI
 

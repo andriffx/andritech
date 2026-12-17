@@ -356,6 +356,10 @@ body:has(:focus-visible) .startup-splash { visibility: hidden; }
 .admin-form .admin-checkbox input { width: 16px; height: 16px; min-height: 0; padding: 0; accent-color: var(--accent); }
 .admin-error { color: var(--foreground); border-inline-start: 3px solid #e36e6e; padding-inline-start: 9px; font-size: 13px; }
 .admin-success { padding-bottom: 10px; color: var(--accent); font-size: 13px; }
+.danger-button { color: light-dark(#b42318, #ff9b9b); }
+.danger-button:hover { border-color: currentColor; }
+.project-delete-dialog { position: fixed; inset: 0; z-index: 31; margin: auto; width: min(420px, calc(100% - 32px)); height: fit-content; overflow-wrap: anywhere; }
+.project-delete-dialog form { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; margin-top: 16px; }
 .admin-projects { display: grid; gap: 8px; margin-top: 15px; }
 .admin-project-link { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .admin-project-link:hover { border-color: var(--accent-border); }

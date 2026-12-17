@@ -62,6 +62,10 @@ export async function setPublished(slug: string, published: boolean) {
   await requireDb().update(portfolioProjects).set({ published }).where(eq(portfolioProjects.slug, slug));
 }
 
+export async function removeProject(slug: string) {
+  await requireDb().delete(portfolioProjects).where(eq(portfolioProjects.slug, slug));
+}
+
 export const maxProjectImages = 6;
 
 export async function addProjectImage(slug: string, info: Omit<ProjectImage, "src">, image: Buffer) {

@@ -10,6 +10,10 @@ export const portfolioProjects = pgTable("portfolio_project", {
   published: boolean().notNull().default(false),
 });
 
+export const portfolioSeeds = pgTable("portfolio_seed", {
+  name: text().primaryKey(),
+});
+
 export const portfolioImages = pgTable("portfolio_image", {
   id: uuid().defaultRandom().primaryKey(),
   slug: text().notNull().references(() => portfolioProjects.slug, { onDelete: "cascade" }),

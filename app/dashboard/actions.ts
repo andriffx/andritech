@@ -5,7 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import sharp from "sharp";
 import { requireAdmin, signOut } from "@/lib/admin-auth";
 import { projectCategories, type Project } from "@/lib/projects";
-import { addProjectImage, getProject, insertProject, removeProjectImage, setPublished, updateProject } from "@/lib/project-store";
+import { addProjectImage, getProject, insertProject, removeProject, removeProjectImage, setPublished, updateProject } from "@/lib/project-store";
 
 function text(form: FormData, name: string) {
   const value = form.get(name);
@@ -29,6 +29,7 @@ function refreshProject(slug: string) {
   revalidatePath(`/projects/${slug}`);
   revalidatePath("/about");
   revalidatePath("/sitemap.xml");
+  revalidatePath("/api/github");
   revalidatePath("/dashboard");
   revalidatePath(`/dashboard/projects/${slug}`);
 }
@@ -120,6 +121,13 @@ export async function deleteImage(slug: string, id: string) {
   await removeProjectImage(slug, id);
   refreshProject(slug);
   redirect(`/dashboard/projects/${slug}`);
+}
+
+export async function deleteProject(slug: string) {
+  await requireAdmin();
+  await removeProject(slug);
+  refreshProject(slug);
+  redirect("/dashboard");
 }
 
 export async function logout() {

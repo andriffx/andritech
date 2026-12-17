@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { requireAdmin } from "@/lib/admin-auth";
 import { getProject, maxProjectImages } from "@/lib/project-store";
 import { changeVisibility, deleteImage, uploadProjectImage } from "../../actions";
+import { DeleteProjectButton } from "./delete-project-button";
 
 export default async function EditProjectPage({ params, searchParams }: {
   params: Promise<{ slug: string }>;
@@ -28,11 +29,14 @@ export default async function EditProjectPage({ params, searchParams }: {
           <span className="admin-visibility" data-published={project.published}>{project.published ? "Published" : "Draft"}</span>
           {project.published && <Link className="text-link" href={`/projects/${slug}`}>View public page</Link>}
         </div>
-        <form action={changeVisibility.bind(null, slug, !project.published)}>
-          <button className={`button ${project.published ? "secondary-button" : "primary-button"}`} type="submit">
-            {project.published ? "Unpublish project" : "Publish project"}
-          </button>
-        </form>
+        <div>
+          <form action={changeVisibility.bind(null, slug, !project.published)}>
+            <button className={`button ${project.published ? "secondary-button" : "primary-button"}`} type="submit">
+              {project.published ? "Unpublish project" : "Publish project"}
+            </button>
+          </form>
+          <DeleteProjectButton slug={slug} name={project.name} />
+        </div>
       </div>
       {saved === "details" && <p className="admin-success" role="status">Project details saved.</p>}
       <div className="admin-editor-layout">
