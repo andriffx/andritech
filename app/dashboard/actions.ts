@@ -74,18 +74,30 @@ export async function saveProject(existingSlug: string | null, _previous: string
     mark: existing?.mark ?? "code", repository: repositoryUrl, website: websiteUrl,
     preview: existing?.images.length === 0 ? existing.preview : undefined,
   };
-  if (existing) await updateProject(project);
-  else if (!await insertProject(project)) return "A project already uses this name in its URL. Choose a different name.";
+  try {
+    const saved = existing ? await updateProject(project) : await insertProject(project);
+    if (!saved) return existing
+      ? "This project no longer exists."
+      : "A project already uses this name in its URL. Choose a different name.";
+  } catch (error) {
+    console.error("Could not save project", error);
+    return "Could not save the project. Try again.";
+  }
 
   refreshProject(slug);
-  redirect(`/dashboard/projects/${slug}?saved=details`);
+  redirect(`/dashboard/projects/${slug}?notice=${existing ? "project-saved" : "project-created"}`);
 }
 
 export async function changeVisibility(slug: string, published: boolean) {
   await requireAdmin();
-  await setPublished(slug, published);
+  let notice = "visibility-failed";
+  try {
+    if (await setPublished(slug, published)) notice = published ? "project-published" : "project-unpublished";
+  } catch (error) {
+    console.error("Could not set project visibility", error);
+  }
   refreshProject(slug);
-  redirect(`/dashboard/projects/${slug}`);
+  redirect(`/dashboard/projects/${slug}?notice=${notice}`);
 }
 
 export async function uploadProjectImage(slug: string, _previous: string, form: FormData) {
@@ -111,26 +123,46 @@ export async function uploadProjectImage(slug: string, _previous: string, form: 
     return "This image could not be processed. Check that it is valid and under 25 megapixels.";
   }
   const { width, height } = encoded.info;
-  if (!await addProjectImage(slug, { alt, width, height }, encoded.data)) return "This project can contain up to six images.";
+  try {
+    if (!await addProjectImage(slug, { alt, width, height }, encoded.data)) return "This project can contain up to six images.";
+  } catch (error) {
+    console.error("Could not upload project image", error);
+    return "Could not upload the image. Try again.";
+  }
   refreshProject(slug);
-  redirect(`/dashboard/projects/${slug}?saved=image`);
+  redirect(`/dashboard/projects/${slug}?notice=image-uploaded`);
 }
 
 export async function deleteImage(slug: string, id: string) {
   await requireAdmin();
-  await removeProjectImage(slug, id);
+  let notice = "image-delete-failed";
+  try {
+    if (await removeProjectImage(slug, id)) notice = "image-deleted";
+  } catch (error) {
+    console.error("Could not delete project image", error);
+  }
   refreshProject(slug);
-  redirect(`/dashboard/projects/${slug}`);
+  redirect(`/dashboard/projects/${slug}?notice=${notice}`);
 }
 
 export async function deleteProject(slug: string) {
   await requireAdmin();
-  await removeProject(slug);
+  let notice = "project-delete-failed";
+  try {
+    if (await removeProject(slug)) notice = "project-deleted";
+  } catch (error) {
+    console.error("Could not delete project", error);
+  }
   refreshProject(slug);
-  redirect("/dashboard");
+  redirect(`/dashboard?notice=${notice}`);
 }
 
 export async function logout() {
-  await signOut();
-  redirect("/login");
+  try {
+    await signOut();
+  } catch (error) {
+    console.error("Could not sign out", error);
+    redirect("/dashboard?notice=sign-out-failed");
+  }
+  redirect("/login?notice=signed-out");
 }

@@ -55,15 +55,18 @@ export async function insertProject(project: Project) {
 }
 
 export async function updateProject(project: Project) {
-  await requireDb().update(portfolioProjects).set({ content: project }).where(eq(portfolioProjects.slug, project.slug));
+  const { rowCount } = await requireDb().update(portfolioProjects).set({ content: project }).where(eq(portfolioProjects.slug, project.slug));
+  return rowCount === 1;
 }
 
 export async function setPublished(slug: string, published: boolean) {
-  await requireDb().update(portfolioProjects).set({ published }).where(eq(portfolioProjects.slug, slug));
+  const { rowCount } = await requireDb().update(portfolioProjects).set({ published }).where(eq(portfolioProjects.slug, slug));
+  return rowCount === 1;
 }
 
 export async function removeProject(slug: string) {
-  await requireDb().delete(portfolioProjects).where(eq(portfolioProjects.slug, slug));
+  const { rowCount } = await requireDb().delete(portfolioProjects).where(eq(portfolioProjects.slug, slug));
+  return rowCount === 1;
 }
 
 export const maxProjectImages = 6;
@@ -83,7 +86,8 @@ export async function addProjectImage(slug: string, info: Omit<ProjectImage, "sr
 }
 
 export async function removeProjectImage(slug: string, id: string) {
-  await requireDb().delete(portfolioImages).where(and(eq(portfolioImages.slug, slug), eq(portfolioImages.id, id)));
+  const { rowCount } = await requireDb().delete(portfolioImages).where(and(eq(portfolioImages.slug, slug), eq(portfolioImages.id, id)));
+  return rowCount === 1;
 }
 
 export async function readProjectImage(id: string, includeDrafts = false) {

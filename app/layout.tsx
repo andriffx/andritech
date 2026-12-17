@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import { Themes } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { SiteFrame } from "@/components/site-frame";
+import { Notifications } from "@/components/notifications";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <Themes>
           <SiteFrame footer={<Footer />}>{children}</SiteFrame>
+          <Notifications />
         </Themes>
       </body>
     </html>

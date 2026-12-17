@@ -10,15 +10,13 @@ import { getProject, maxProjectImages } from "@/lib/project-store";
 import { changeVisibility, deleteImage, uploadProjectImage } from "../../actions";
 import { DeleteProjectButton } from "./delete-project-button";
 
-export default async function EditProjectPage({ params, searchParams }: {
+export default async function EditProjectPage({ params }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ saved?: string }>;
 }) {
   await requireAdmin();
   const { slug } = await params;
   const project = await getProject(slug, true);
   if (!project) notFound();
-  const { saved } = await searchParams;
 
   return (
     <>
@@ -38,7 +36,6 @@ export default async function EditProjectPage({ params, searchParams }: {
           <DeleteProjectButton slug={slug} name={project.name} />
         </div>
       </div>
-      {saved === "details" && <p className="admin-success" role="status">Project details saved.</p>}
       <div className="admin-editor-layout">
         <section className="admin-panel" aria-labelledby="project-details">
           <h2 id="project-details">Project details</h2>
@@ -47,7 +44,6 @@ export default async function EditProjectPage({ params, searchParams }: {
         <section className="admin-panel" aria-labelledby="project-images">
           <h2 id="project-images">Project images ({project.images.length}/{maxProjectImages})</h2>
           <p className="muted">The first image is the cover. JPEG, PNG, or WebP, up to 5 MB each.</p>
-          {saved === "image" && <p className="admin-success" role="status">Image uploaded.</p>}
           {project.images.length > 0 && (
             <ul className="admin-images">
               {project.images.map(({ id, src, alt, width, height }, index) => (

@@ -31,15 +31,21 @@ export async function saveService(existingId: string | null, _previous: string, 
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   if (!id || id === "new" || id.length > 90) return "Choose a different service name.";
 
-  const saved = await saveServiceRecord({
-    id, name, description, category, access, url: url.href as `https://${string}`,
-    featured: data.get("featured") === "on",
-  }, data.get("published") === "on", !existingId);
+  let saved;
+  try {
+    saved = await saveServiceRecord({
+      id, name, description, category, access, url: url.href as `https://${string}`,
+      featured: data.get("featured") === "on",
+    }, data.get("published") === "on", !existingId);
+  } catch (error) {
+    console.error("Could not save service", error);
+    return "Could not save the service. Try again.";
+  }
   if (!saved) {
     if (existingId) notFound();
     return "A service already uses this name. Choose a different name.";
   }
 
   for (const path of ["/", "/services", "/status", "/api/status", "/dashboard/services"]) revalidatePath(path);
-  redirect("/dashboard/services");
+  redirect(`/dashboard/services?notice=${existingId ? "service-saved" : "service-created"}`);
 }

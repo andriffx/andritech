@@ -32,20 +32,16 @@ async function changePassword(_previous: string, form: FormData) {
     return "Could not update your password. Try again.";
   }
 
-  redirect("/dashboard/account?saved=password");
+  redirect("/dashboard/account?notice=password-changed");
 }
 
-export default async function AccountPage({ searchParams }: {
-  searchParams: Promise<{ saved?: string }>;
-}) {
+export default async function AccountPage() {
   await requireAdmin();
-  const { saved } = await searchParams;
 
   return (
     <div className="service-editor">
       <SectionHeading page path="dashboard/account" title="Change password" />
       <div className="admin-panel">
-        {saved === "password" && <p className="admin-success" role="status">Password changed. Other sessions were signed out.</p>}
         <AdminForm action={changePassword} label="Change password">
           <label>Current password<input type="password" name="currentPassword" autoComplete="current-password" maxLength={128} required /></label>
           <label>New password<input type="password" name="newPassword" autoComplete="new-password" minLength={8} maxLength={128} required /></label>

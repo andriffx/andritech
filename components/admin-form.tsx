@@ -1,7 +1,8 @@
 "use client";
 
-import { startTransition, useActionState, type ReactNode } from "react";
+import { startTransition, useActionState, useEffect, type ReactNode } from "react";
 import { Button } from "@animate-ui/react/primitives/buttons/button";
+import { toast } from "sonner";
 
 export function AdminForm({ action, label, children }: {
   action: (previous: string, form: FormData) => Promise<string>;
@@ -9,6 +10,10 @@ export function AdminForm({ action, label, children }: {
   children: ReactNode;
 }) {
   const [error, submit, pending] = useActionState(action, "");
+
+  useEffect(() => {
+    if (error && !pending) toast.error(error);
+  }, [error, pending]);
 
   return (
     <form className="admin-form" action={submit} onSubmit={(event) => {
@@ -18,7 +23,7 @@ export function AdminForm({ action, label, children }: {
       startTransition(() => submit(data));
     }}>
       {children}
-      {error && <p className="admin-error" role="alert">{error}</p>}
+      {error && <p className="admin-error">{error}</p>}
       <Button className="button primary-button" type="submit" disabled={pending}>
         {pending ? "Please wait…" : label}
       </Button>
