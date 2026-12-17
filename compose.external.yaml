@@ -13,7 +13,8 @@ x-auth-environment: &auth-environment
 services:
   db:
     container_name: ${COMPOSE_PROJECT_NAME}-postgres
-    image: ${GHCR_IMAGE_PREFIX:?Set GHCR_IMAGE_PREFIX}-postgres:${IMAGE_TAG:-latest}
+    image: postgres:18.7-alpine
+    user: postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-personal_digital_hub}
@@ -22,6 +23,9 @@ services:
       DATABASE_APP_PASSWORD: ${DATABASE_APP_PASSWORD:?Set DATABASE_APP_PASSWORD}
     volumes:
       - postgres-data:/var/lib/postgresql
+    configs:
+      - source: postgres_init_app_role
+        target: /docker-entrypoint-initdb.d/10-app-role.sql
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "${DATABASE_APP_USER:-app_user}", "-d", "${POSTGRES_DB:-personal_digital_hub}"]
       interval: 5s
@@ -92,6 +96,17 @@ services:
         condition: service_healthy
       migrate:
         condition: service_completed_successfully
+
+configs:
+  postgres_init_app_role:
+    content: |
+      \getenv app_user DATABASE_APP_USER
+      \getenv app_password DATABASE_APP_PASSWORD
+      \getenv app_db POSTGRES_DB
+      BEGIN;
+      CREATE ROLE :"app_user" LOGIN PASSWORD :'app_password';
+      ALTER DATABASE :"app_db" OWNER TO :"app_user";
+      COMMIT;
 
 volumes:
   postgres-data:

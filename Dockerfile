@@ -1,10 +1,3 @@
-FROM postgres:18.7-alpine AS postgres
-# The upstream entrypoint uses gosu to launch PostgreSQL as the postgres user.
-RUN apk add --no-cache su-exec=0.3-r0 \
-  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh \
-  && rm /usr/local/bin/gosu
-COPY docker/postgres/init-app-role.sql /docker-entrypoint-initdb.d/10-app-role.sql
-
 FROM node:24.24.0-alpine AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1

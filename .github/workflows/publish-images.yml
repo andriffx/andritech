@@ -44,8 +44,8 @@ jobs:
           registry_owner=$(printf '%s' "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
           image_prefix="ghcr.io/${registry_owner}/andritech"
           image_tag="sha-${GITHUB_SHA}"
-          targets=(runtime database-tools postgres)
-          image_suffixes=(app database-tools postgres)
+          targets=(runtime database-tools)
+          image_suffixes=(app database-tools)
 
           for i in "${!targets[@]}"; do
             image="${image_prefix}-${image_suffixes[i]}"

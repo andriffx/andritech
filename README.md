@@ -84,7 +84,9 @@ The source-based Compose stack starts Drizzle Studio after the migrations comple
 
 ## Deploy prebuilt images from GHCR
 
-The [Publish Docker images workflow](.github/workflows/publish-images.yml) runs after pushes to the default branch or when started manually in GitHub Actions. It publishes `ghcr.io/<owner>/andritech-app`, `andritech-database-tools`, and `andritech-postgres` for `linux/amd64` and `linux/arm64`. Each build has a `sha-<full-commit-sha>` tag. Successful builds from the default branch also update `latest`. The workflow uses GitHub's built-in `GITHUB_TOKEN`.
+The [Publish Docker images workflow](.github/workflows/publish-images.yml) runs after pushes to the default branch or when started manually in GitHub Actions. It publishes `ghcr.io/<owner>/andritech-app` and `ghcr.io/<owner>/andritech-database-tools` for `linux/amd64` and `linux/arm64`. Each build has a `sha-<full-commit-sha>` tag. Successful builds from the default branch also update `latest`. The workflow uses GitHub's built-in `GITHUB_TOKEN`.
+
+Both Compose files pull the official `postgres:18.7-alpine` image from Docker Hub. The external stack requires Docker Compose 2.23.1 or later for its inline SQL configuration, which creates the application database role on first startup with an empty volume.
 
 On the deployment host, copy [compose.external.yaml](compose.external.yaml) and [compose.external.env.example](compose.external.env.example) into an empty directory. Rename `compose.external.env.example` to `.env` and fill in `GHCR_IMAGE_PREFIX`, `BETTER_AUTH_URL`, `ADMIN_EMAIL`, and the three secrets. Generate each secret separately with `openssl rand -hex 32`. For private packages, run `docker login ghcr.io -u YOUR_GITHUB_USERNAME` and enter a classic personal access token with `read:packages` and access to the packages.
 
