@@ -1,18 +1,23 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Header } from "./header";
 import { StartupSplash } from "./startup-splash";
 
 export function SiteFrame({ children, footer }: { children: ReactNode; footer: ReactNode }) {
   const pathname = usePathname();
   const inDashboard = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
-  const showNavigation = pathname !== "/login" && !inDashboard;
+  const authArea = inDashboard ? "dashboard" : pathname === "/login" ? "login" : null;
+  const showNavigation = authArea === null;
+  const [splash, setSplash] = useState({ authArea, cycle: 0 });
+  if (splash.authArea !== authArea) {
+    setSplash({ authArea, cycle: splash.cycle + (splash.authArea && authArea ? 1 : 0) });
+  }
 
   return (
     <>
-      <StartupSplash enabled={showNavigation} />
+      <StartupSplash key={splash.cycle} />
       <a className="skip-link" href={inDashboard ? "#dashboard-content" : "#main-content"}>Skip to content</a>
       {showNavigation && <Header />}
       <main id="main-content" tabIndex={-1}>{children}</main>

@@ -15,8 +15,8 @@ const frames: Frames = [
   [[0, 1], [1, 1]],
 ];
 
-export function StartupSplash({ enabled }: { enabled: boolean }) {
-  const [visible, setVisible] = useState(enabled);
+export function StartupSplash() {
+  const [visible, setVisible] = useState(true);
   const reduceMotion = useShouldReduceMotion();
 
   useEffect(() => {
@@ -41,7 +41,7 @@ export function StartupSplash({ enabled }: { enabled: boolean }) {
 
   return (
     <AnimatePresence initial={false}>
-      {enabled && visible && (
+      {visible && (
         <motion.div key="startup" className="startup-splash" exit={{ opacity: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.18, ease: "easeOut" }}>
           <div className="startup-panel" role="status" aria-label={`Loading ${site.name}`}>
